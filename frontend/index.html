@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpsPilot AI · Incident Command</title>
+  <link rel="stylesheet" href="/dashboard/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard/">
+        <span class="brand-mark">O</span>
+        <span><strong>OpsPilot</strong><small>AI OPERATIONS</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview">◫ <span>Overview</span></a>
+      <a class="nav-link" href="#incidents">◉ <span>Incidents</span></a>
+      <a class="nav-link" href="#runbooks">▤ <span>Runbook knowledge</span></a>
+      <a class="nav-link" href="#remediation">✓ <span>Remediation queue</span></a>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="pulse"></span><span>API connection</span><b id="api-state">Checking</b></div>
+        <small>OpsPilot AI · Local workspace</small>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">OPERATIONS CENTER / OVERVIEW</div><h1>Incident command</h1><p class="muted">Investigate service health, understand evidence, and coordinate safe remediation.</p></div>
+        <div class="top-actions"><span class="live-pill"><i></i> LIVE WORKSPACE</span><button class="primary" id="new-incident">＋ New incident</button></div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>OPEN INCIDENTS</span><span class="stat-icon">◉</span></div><strong id="open-count">—</strong><small>Require active attention</small></article>
+        <article class="stat-card"><div class="stat-top"><span>CRITICAL / P1</span><span class="stat-icon danger">!</span></div><strong id="critical-count">—</strong><small>Highest severity incidents</small></article>
+        <article class="stat-card"><div class="stat-top"><span>INVESTIGATIONS</span><span class="stat-icon purple">⌁</span></div><strong id="investigation-count">—</strong><small>Incidents in the workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span>REMEDIATION QUEUE</span><span class="stat-icon green">✓</span></div><strong id="action-count">—</strong><small>Awaiting workflow updates</small></article>
+      </section>
+
+      <section class="content-grid" id="incidents">
+        <article class="panel incident-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SERVICE RELIABILITY</div><h2>Recent incidents</h2></div><button class="quiet" id="refresh">↻ Refresh</button></div>
+          <div class="table-wrap"><table><thead><tr><th>INCIDENT</th><th>SERVICE</th><th>SEVERITY</th><th>STATUS</th><th>CREATED</th></tr></thead><tbody id="incident-rows"><tr><td colspan="5" class="empty">Loading incidents…</td></tr></tbody></table></div>
+          <div class="panel-foot"><span id="incident-total">0 incidents</span><span>Latest first</span></div>
+        </article>
+        <article class="panel health-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SYSTEM</div><h2>Workspace status</h2></div><span class="status-dot"></span></div>
+          <div class="system-status"><div class="system-orb">✳</div><div><strong id="system-label">Connecting to API</strong><p id="system-description">Checking backend health endpoint.</p></div></div>
+          <div class="status-row"><span>Backend API</span><b id="backend-status">Checking</b></div>
+          <div class="status-row"><span>Database</span><b>Configured</b></div>
+          <div class="status-row"><span>AI runtime</span><b>Ollama · Local</b></div>
+          <div class="notice">AI findings are evidence-based guidance. Review recommendations before taking operational action.</div>
+        </article>
+      </section>
+
+      <section class="panel detail-panel" id="incident-detail">
+        <div class="panel-heading"><div><div class="eyebrow">INVESTIGATION WORKBENCH</div><h2 id="detail-title">Select an incident</h2><p class="muted" id="detail-subtitle">Choose an incident above to inspect its investigation.</p></div><div class="detail-actions"><button class="secondary" id="run-investigation" disabled>Run investigation</button><button class="primary" id="get-remediation" disabled>Generate guidance</button></div></div>
+        <div class="detail-placeholder" id="detail-placeholder"><span>⌁</span><p>Evidence, hypotheses, and remediation guidance will appear here.</p></div>
+        <div class="analysis-grid hidden" id="analysis-results">
+          <div class="analysis-block"><div class="eyebrow">ROOT CAUSE HYPOTHESES</div><div id="hypotheses"></div></div>
+          <div class="analysis-block"><div class="eyebrow">EVIDENCE QUALITY</div><div id="evidence-quality"></div><div class="eyebrow evaluation-title">PROCESS EVALUATION</div><div id="evaluation"></div></div>
+        </div>
+        <div class="analysis-block remediation-block hidden" id="remediation-results"><div class="eyebrow">REMEDIATION GUIDANCE · HUMAN APPROVAL REQUIRED</div><div id="recommendations"></div></div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel" id="runbooks"><div class="panel-heading"><div><div class="eyebrow">KNOWLEDGE RETRIEVAL</div><h2>Runbook assistant</h2></div><span class="tag">RAG</span></div>
+          <p class="muted">Search ingested troubleshooting procedures and retrieve grounded excerpts.</p>
+          <form id="runbook-search" class="search-form"><input id="runbook-query" placeholder="e.g. payment database timeout" minlength="3" required /><button class="primary">Search</button></form>
+          <div id="runbook-answer" class="result-box">Search results will appear here.</div>
+        </article>
+        <article class="panel" id="remediation"><div class="panel-heading"><div><div class="eyebrow">CHANGE GOVERNANCE</div><h2>Remediation queue</h2></div><span class="tag">APPROVAL FLOW</span></div>
+          <p class="muted">Track proposed actions from approval through measured outcome.</p>
+          <div id="remediation-queue" class="queue-list"><div class="empty">Select an incident to view its remediation actions.</div></div>
+        </article>
+      </section>
+      <footer>OpsPilot AI <span>Evidence before action · Human-in-the-loop operations</span></footer>
+    </main>
+  </div>
+
+  <dialog id="incident-dialog">
+    <form id="incident-form" method="dialog">
+      <div class="panel-heading"><div><div class="eyebrow">CREATE RECORD</div><h2>New incident</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Title<input name="title" minlength="5" maxlength="200" required placeholder="Payment API returning errors" /></label>
+      <label>Service name<input name="service_name" required placeholder="payment-service" /></label>
+      <label>Severity<select name="severity"><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+      <label>Description<textarea name="description" required rows="4" placeholder="Describe the observed impact…"></textarea></label>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="submit-incident" value="default">Create incident</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard/app.js" defer></script>
+</body>
+</html>
