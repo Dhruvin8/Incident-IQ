@@ -3,6 +3,7 @@
 **AI-powered incident investigation and response coordination**
 
 IncidentIQ is an AI-assisted incident investigation prototype. It correlates logs, metrics, and deployment events; generates explainable root-cause hypotheses; retrieves troubleshooting guidance from runbooks; and records proposed remediation workflows for human review.
+<img width="1440" height="779" alt="Screenshot 2026-12-18 at 4 10 29 PM" src="https://github.com/user-attachments/assets/26a73c3b-707e-4ea4-b9ad-771df56093c9" />
 
 > **Project status:** Engineering prototype for local development and demonstrations. The current API and dashboard do not implement user authentication or role-based authorization. Do not expose this application to the public internet, connect it to production infrastructure, or use sensitive operational data.
 
