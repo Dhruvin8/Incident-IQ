@@ -168,11 +168,15 @@ Use the returned `incident_id` to run an investigation:
 curl http://127.0.0.1:8000/api/v1/investigations/incident/<INCIDENT_ID>/multi-agent-analysis
 ```
 
+<img width="1126" height="603" alt="Screenshot 2026-12-18 at 4 12 06 PM" src="https://github.com/user-attachments/assets/38e58ada-e1db-4b46-ac59-489e561d53d6" />
+
 Generate advisory remediation guidance:
 
 ```bash
 curl http://127.0.0.1:8000/api/v1/investigations/incident/<INCIDENT_ID>/remediation
 ```
+
+<img width="1101" height="646" alt="Screenshot 2026-12-18 at 4 12 21 PM" src="https://github.com/user-attachments/assets/c854353b-f16f-487b-9ddb-d019a1581bb4" />
 
 Seed the included sample runbook:
 
@@ -187,6 +191,8 @@ curl -X POST http://127.0.0.1:8000/api/v1/runbooks/search \
   -H 'Content-Type: application/json' \
   -d '{"query":"payment database connection timeout","service_name":"payment-service","top_k":5}'
 ```
+
+<img width="542" height="376" alt="Screenshot 2026-12-18 at 4 12 52 PM" src="https://github.com/user-attachments/assets/174eeda4-0aad-4683-b8a9-616a33700eb6" />
 
 These examples are for a local synthetic-data environment only.
 
