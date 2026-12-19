@@ -19,6 +19,8 @@ IncidentIQ is an AI-assisted incident investigation prototype. It correlates log
 - **MCP tools:** local stdio server for investigation, recommendations, runbook search, and recording pending remediation proposals.
 - **Evaluation:** process-level checks for evidence-source coverage, traceability, contradiction awareness, and confidence review flags. These are not ground-truth accuracy metrics.
 - **Dashboard:** lightweight browser dashboard served by FastAPI at `/dashboard/`.
+- <img width="1440" height="779" alt="Screenshot 2026-12-18 at 4 10 29 PM" src="https://github.com/user-attachments/assets/5963198c-0611-4d1a-9505-e8d5a856a686" />
+
 
 ## Architecture
 
